@@ -16,7 +16,8 @@ model (TMDL: star schema, 22 DAX measures, relationships, a row-level-security r
 
 **Tableau Public.** Tableau Public is free and runs on macOS, so there is also `make tableau` (flat CSVs decoded from the same data
 file, checked against the gold Parquet) and a page-by-page build guide, [`docs/TABLEAU_BUILD_SPEC.md`](docs/TABLEAU_BUILD_SPEC.md).
-The workbook itself has not been built or published yet.
+A first workbook, `tableau/licence-market.twbx` (five dashboards), is built and saved locally; it is not published to Tableau Public
+and is less complete than the web dashboard (what is missing is listed in the spec).
 
 ## The five pages
 
@@ -71,7 +72,7 @@ make test lint typecheck
 
 ## Limitations
 
-- No `.pbix`; the TMDL model is unvalidated in Power BI Desktop. No Tableau workbook yet (data and spec only).
+- No `.pbix`; the TMDL model is unvalidated in Power BI Desktop. The Tableau workbook is a partial first version and is not published.
 - Footfall covers only the portal's two-year window (2024-12 to 2026-12) and City of Melbourne sensors; page 4 shows association only.
 - Late-night level counts break in 2026-04 (publisher recode). Category-based counts are the stable series.
 - "Left the register" is absence from a snapshot, not proof of closure. Population is available at council level only.

@@ -1,8 +1,23 @@
 # Tableau Public build spec
 
 Tableau Public (free) runs on macOS, unlike Power BI Desktop, so this is the BI-tool version of the report that can
-actually be opened and checked on a Mac. **Status: the data and this spec are ready; the workbook itself has not
-been built or published yet.** Everything Tableau shows must tie to the figures in the check table below.
+actually be opened and checked on a Mac.
+
+**Status.** A first workbook, [`tableau/licence-market.twbx`](../tableau/licence-market.twbx) (packaged, data included),
+was built from these CSVs in Tableau Public 2026.3.3 and saved locally. It is **not published** to Tableau Public. It
+implements part of this spec (see "Built so far" below). Everything Tableau shows must tie to the check table in section 5.
+
+## Built so far
+
+| Dashboard | What is in it | Not built yet |
+|---|---|---|
+| Overview | Active-licences-now tile (23,408), active licences by month, licences by category group (latest month) | Other KPI tiles (new in 12m, late night, capacity), 12-month net change by group, dashboard filters |
+| Geography | Map of current licences coloured by category group (OpenStreetMap basemap, needs internet), category bars | Per-1,000-residents council ranking, suburb table |
+| Churn | Opened vs closed-not-returned per month, Kaplan-Meier survival by category group | Closed-and-returned split, dashboard filters |
+| CBD foot traffic | Scatter of night footfall vs late-night licences within 250 m (92 usable sensors, linear trend line), night vs day pedestrians per hour by month | Correlation figure shown on the page |
+| Method and quality | Sources, the three missing months, the April 2026 recode, the July clear-out, footfall caveats | none |
+
+Layout is functional rather than polished (fixed 1000 x 680; default fonts and colours; no cross-sheet filters).
 
 ## 1. Data
 
@@ -85,7 +100,7 @@ only cue: label the lines and bars directly.
 
 ## 6. Publishing
 
-Publish with **File > Save to Tableau Public** while signed in to your own Tableau Public account. Everything saved
+To publish, open the workbook and use **File > Save to Tableau Public** while signed in to your own Tableau Public account. Everything saved
 there is visible to anyone, which is fine here because all inputs are public (Liquor Control Victoria, ABS,
 City of Melbourne; licences and licences only, no personal data). Put the link in the README and on the portfolio card.
 
