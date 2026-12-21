@@ -1,4 +1,4 @@
-"""Copy the memo's numbered findings into the README between markers, so README figures cannot drift."""
+"""Copy the memo findings into the README between markers so figures cannot drift."""
 
 from __future__ import annotations
 
