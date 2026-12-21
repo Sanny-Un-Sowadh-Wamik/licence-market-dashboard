@@ -1,0 +1,39 @@
+relationship 88eb583a-0f0b-5cb1-9bf5-20c62b129f85
+	fromColumn: fact_licence_snapshot.snapshot_month
+	toColumn: dim_date.snapshot_month
+
+relationship b1fc84c2-30f3-55f7-8da5-d2d34678ce85
+	fromColumn: fact_licence_snapshot.suburb_key
+	toColumn: dim_suburb.suburb_key
+
+relationship f459f58e-c84e-5d32-bfd7-a36797426b19
+	fromColumn: fact_licence_snapshot.council_key
+	toColumn: dim_council.council_key
+
+relationship d0d23f2e-245f-5bf5-9f93-5e58d9d9f231
+	fromColumn: fact_licence_snapshot.category_key
+	toColumn: dim_category.category_key
+
+relationship 3022ce11-e540-5d56-859b-e78218b172d5
+	fromColumn: fact_licence_snapshot.licensee_key
+	toColumn: dim_licensee.licensee_key
+
+relationship fe3b03ff-095e-5dcb-bdaf-282573069097
+	fromColumn: fact_licence_event.event_month
+	toColumn: dim_date.snapshot_month
+
+relationship 3d705de4-641c-5f35-b428-dd546d0e76d4
+	fromColumn: fact_licence_event.suburb_key
+	toColumn: dim_suburb.suburb_key
+
+relationship 8ea53c93-0665-588b-b276-bdd3b8f6c749
+	fromColumn: fact_licence_event.council_key
+	toColumn: dim_council.council_key
+
+relationship f5f8c57e-d02b-5ce0-b870-50dd24646434
+	fromColumn: fact_licence_event.category_key
+	toColumn: dim_category.category_key
+
+relationship caeadf09-361f-5c3d-9a24-fec112f8440a
+	fromColumn: fact_licence_event.licensee_key
+	toColumn: dim_licensee.licensee_key

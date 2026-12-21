@@ -1,0 +1,35 @@
+table dim_category
+	lineageTag: 23020188-ae4e-55b1-809b-8d03ddf6c3d8
+
+	column category_key
+		dataType: int64
+		isHidden
+		lineageTag: 3ca1228f-344b-5370-9fb5-40dab53d62db
+		summarizeBy: none
+		sourceColumn: category_key
+
+	column category
+		dataType: string
+		lineageTag: bc37b115-2f11-5367-baa4-d7bc3cc75cac
+		summarizeBy: none
+		sourceColumn: category
+
+	column category_group
+		dataType: string
+		lineageTag: ec23db46-3035-53ce-9c89-b84978c40ee6
+		summarizeBy: none
+		sourceColumn: category_group
+
+	column is_late_night_licence
+		dataType: boolean
+		lineageTag: 44b26f91-a021-5380-90e5-9232df679368
+		summarizeBy: none
+		sourceColumn: is_late_night_licence
+
+	partition dim_category = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_category.parquet"))
+				in
+				    Source

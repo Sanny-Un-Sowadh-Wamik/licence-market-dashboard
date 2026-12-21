@@ -1,0 +1,59 @@
+table dim_council
+	lineageTag: 9cca3647-3cec-5e4e-a62e-efb2473437c2
+
+	column council_key
+		dataType: int64
+		isHidden
+		lineageTag: 8cc043ae-eed7-52a6-a1cc-ef56ca61c060
+		summarizeBy: none
+		sourceColumn: council_key
+
+	column council
+		dataType: string
+		lineageTag: 243b5bac-d02e-5952-8d8f-7ecd27b4bc2c
+		summarizeBy: none
+		sourceColumn: council
+
+	column erp_2022
+		dataType: int64
+		lineageTag: 353525e8-b2d2-5130-a701-b0908367d051
+		summarizeBy: none
+		sourceColumn: erp_2022
+
+	column erp_2023
+		dataType: int64
+		lineageTag: f2dc70ed-ae0e-5041-a4a4-ae3b11604794
+		summarizeBy: none
+		sourceColumn: erp_2023
+
+	column erp_2024
+		dataType: int64
+		lineageTag: a0b1f0db-d2dd-5063-aad7-0395e28af174
+		summarizeBy: none
+		sourceColumn: erp_2024
+
+	column erp_2025
+		dataType: int64
+		lineageTag: c1a8664b-1e58-5366-b005-4eb0aec09fbe
+		summarizeBy: none
+		sourceColumn: erp_2025
+
+	column metro_regional
+		dataType: string
+		lineageTag: 28c7703f-3d7c-58d0-80d3-05226610ffc7
+		summarizeBy: none
+		sourceColumn: metro_regional
+
+	column region
+		dataType: string
+		lineageTag: 4d237743-bfa6-5128-b7eb-c1f1d6f4a842
+		summarizeBy: none
+		sourceColumn: region
+
+	partition dim_council = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_council.parquet"))
+				in
+				    Source

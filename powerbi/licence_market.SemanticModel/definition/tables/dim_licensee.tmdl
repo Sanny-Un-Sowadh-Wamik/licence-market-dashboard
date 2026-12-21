@@ -1,0 +1,23 @@
+table dim_licensee
+	lineageTag: 0d74121b-1128-5721-b973-1a80dca5951f
+
+	column licensee_key
+		dataType: int64
+		isHidden
+		lineageTag: ff99fdee-8117-57e4-9a2a-148b38327b46
+		summarizeBy: none
+		sourceColumn: licensee_key
+
+	column licensee_type
+		dataType: string
+		lineageTag: 8d8fc47b-6b95-5fdd-9ab0-6a688e614030
+		summarizeBy: none
+		sourceColumn: licensee_type
+
+	partition dim_licensee = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_licensee.parquet"))
+				in
+				    Source

@@ -1,0 +1,100 @@
+table fact_licence_event
+	lineageTag: bec3cf3f-1b2f-5d9a-9614-01d1bb7ef8df
+
+	column event_key
+		dataType: int64
+		isHidden
+		lineageTag: c666619f-644e-55a9-9c1b-817f2f4e14e4
+		summarizeBy: none
+		sourceColumn: event_key
+
+	column licence_num
+		dataType: string
+		lineageTag: 330dc748-347b-5015-9fed-ccbf60cb07c4
+		summarizeBy: none
+		sourceColumn: licence_num
+
+	column event_type
+		dataType: string
+		lineageTag: 2bb8b6c4-be43-59d8-9aa8-c12e376770b4
+		summarizeBy: none
+		sourceColumn: event_type
+
+	column event_month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 3c3280b5-b90b-5140-bb4f-0f22835bec05
+		summarizeBy: none
+		sourceColumn: event_month
+
+	column is_reopen
+		dataType: boolean
+		lineageTag: 57619611-dc8d-5737-bfea-01186b48ee78
+		summarizeBy: none
+		sourceColumn: is_reopen
+
+	column left_censored
+		dataType: boolean
+		lineageTag: a04ae72b-a7a1-5543-b227-c114cbf1e1e4
+		summarizeBy: none
+		sourceColumn: left_censored
+
+	column is_reissue_wave
+		dataType: boolean
+		lineageTag: e8c36d1b-7d67-50dd-b8f6-f21aee5c66dc
+		summarizeBy: none
+		sourceColumn: is_reissue_wave
+
+	column in_event_wave
+		dataType: boolean
+		lineageTag: 7dd4fe6b-d772-5931-b89a-10e0e55a698b
+		summarizeBy: none
+		sourceColumn: in_event_wave
+
+	column is_transient
+		dataType: boolean
+		lineageTag: ab22e551-0074-5038-aed5-27ff52a58351
+		summarizeBy: none
+		sourceColumn: is_transient
+
+	column month_uncertain
+		dataType: boolean
+		lineageTag: 947f2e20-919e-5504-8379-51eedf13cde7
+		summarizeBy: none
+		sourceColumn: month_uncertain
+
+	column suburb_key
+		dataType: int64
+		isHidden
+		lineageTag: 07c6dbf6-fd61-5041-a040-61185e308c83
+		summarizeBy: none
+		sourceColumn: suburb_key
+
+	column category_key
+		dataType: int64
+		isHidden
+		lineageTag: a73a3701-238d-5fb2-b8e0-279c902380ce
+		summarizeBy: none
+		sourceColumn: category_key
+
+	column council_key
+		dataType: int64
+		isHidden
+		lineageTag: f1d80972-ea5e-54dd-93d4-a4069f1f2558
+		summarizeBy: none
+		sourceColumn: council_key
+
+	column licensee_key
+		dataType: int64
+		isHidden
+		lineageTag: a4dcf785-2d04-5780-82a5-532f5c25964d
+		summarizeBy: none
+		sourceColumn: licensee_key
+
+	partition fact_licence_event = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_licence_event.parquet"))
+				in
+				    Source

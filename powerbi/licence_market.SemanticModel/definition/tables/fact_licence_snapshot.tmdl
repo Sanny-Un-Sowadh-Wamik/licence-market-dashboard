@@ -1,0 +1,186 @@
+table fact_licence_snapshot
+	lineageTag: e6b72bc7-5a37-5264-8843-311c6c1bdf64
+
+	measure 'Active Licences' = COUNTROWS(fact_licence_snapshot)
+		formatString: #,0
+		displayFolder: Stock
+		lineageTag: 9e98eff5-5145-5534-a818-e07339ae49e0
+
+	measure 'Active Licences LY' = CALCULATE([Active Licences], DATEADD(dim_date[snapshot_month], -12, MONTH))
+		formatString: #,0
+		displayFolder: Stock
+		lineageTag: 47a75050-85b7-5937-bc23-217286134060
+
+	measure 'Net Change YoY' = [Active Licences] - [Active Licences LY]
+		formatString: +#,0;-#,0;0
+		displayFolder: Stock
+		lineageTag: 22685bc7-eb9c-5a95-a705-306ccaeabbfd
+
+	measure 'Net Change YoY %' = DIVIDE([Net Change YoY], [Active Licences LY])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Stock
+		lineageTag: 965dfd55-5f47-510b-9e71-f1b387cb9f1a
+
+	measure 'Active Licences PM' = CALCULATE([Active Licences], PREVIOUSMONTH(dim_date[snapshot_month]))
+		formatString: #,0
+		displayFolder: Stock
+		lineageTag: e55d4001-6302-5b84-bc34-439547c1264f
+
+	measure 'Net Change MoM' = [Active Licences] - [Active Licences PM]
+		formatString: +#,0;-#,0;0
+		displayFolder: Stock
+		lineageTag: ab4f789b-c33c-5eed-a96f-c3c81da28827
+
+	measure 'New Licences' = CALCULATE(COUNTROWS(fact_licence_event), fact_licence_event[event_type] = "opened", fact_licence_event[left_censored] = FALSE(), fact_licence_event[is_reopen] = FALSE(), fact_licence_event[is_reissue_wave] = FALSE())
+		formatString: #,0
+		displayFolder: Flow
+		lineageTag: 6b0f2190-2a84-568f-88bd-3524d4618118
+
+	measure 'Returned Licences' = CALCULATE(COUNTROWS(fact_licence_event), fact_licence_event[event_type] = "opened", fact_licence_event[is_reopen] = TRUE())
+		formatString: #,0
+		displayFolder: Flow
+		lineageTag: c3a74c29-861f-5feb-9c3f-0cba32631376
+
+	measure 'Left the Register' = CALCULATE(COUNTROWS(fact_licence_event), fact_licence_event[event_type] = "closed", fact_licence_event[is_reissue_wave] = FALSE())
+		formatString: #,0
+		displayFolder: Flow
+		lineageTag: c43fa568-c7c8-5853-a453-fd011c174eda
+
+	measure 'Net New Minus Left' = [New Licences] - [Left the Register]
+		formatString: +#,0;-#,0;0
+		displayFolder: Flow
+		lineageTag: 77f3f637-b52b-5912-a7c5-7b3bfa6f3d2f
+
+	measure 'Rolling 12m New Licences' = CALCULATE([New Licences], DATESINPERIOD(dim_date[snapshot_month], MAX(dim_date[snapshot_month]), -12, MONTH))
+		formatString: #,0
+		displayFolder: Flow
+		lineageTag: 4cb03ff9-0635-5986-9ba5-4df061bb5ea3
+
+	measure 'Rolling 12m Net Openings' = CALCULATE([New Licences] + [Returned Licences] - [Left the Register], DATESINPERIOD(dim_date[snapshot_month], MAX(dim_date[snapshot_month]), -12, MONTH))
+		formatString: +#,0;-#,0;0
+		displayFolder: Flow
+		lineageTag: 189749d9-925b-527b-b4ee-5fcd8bf9b9e7
+
+	measure 'Late-night Licences' = CALCULATE([Active Licences], fact_licence_snapshot[trades_after_11pm] = TRUE())
+		formatString: #,0
+		displayFolder: Late night
+		lineageTag: 83ef241b-38f0-5a6c-ad88-8c51e2d25164
+
+	measure 'Late-night Category Licences' = CALCULATE([Active Licences], dim_category[is_late_night_licence] = TRUE())
+		formatString: #,0
+		displayFolder: Late night
+		lineageTag: ec8b4b6a-c9c9-5942-a29b-26499ea445be
+
+	measure 'Late-night Share' = DIVIDE([Late-night Licences], [Active Licences])
+		formatString: 0.0%
+		displayFolder: Late night
+		lineageTag: 7970edaa-e4cf-5a02-9893-b360248c92cc
+
+	measure 'Total Capacity' = SUM(fact_licence_snapshot[max_capacity])
+		formatString: #,0
+		displayFolder: Capacity
+		lineageTag: aba21a18-c683-5193-9d30-0016eefd02e5
+
+	measure 'Licences with Capacity' = COUNT(fact_licence_snapshot[max_capacity])
+		formatString: #,0
+		displayFolder: Capacity
+		lineageTag: f2d34c77-d1e8-5025-a29d-eebf4ed500dd
+
+	measure Population = SUM(dim_council[erp_2025])
+		formatString: #,0
+		displayFolder: Population
+		lineageTag: 1fec1f91-42c0-5d75-9fd5-ffd6eb58fbe2
+
+	measure 'Licences per 1,000 Residents' = IF(ISINSCOPE(dim_suburb[suburb_label]), BLANK(), DIVIDE([Active Licences], [Population]) * 1000)
+		formatString: 0.0
+		displayFolder: Population
+		lineageTag: 2b115d1c-01d0-5c34-a37b-b96e22d3dadb
+
+	measure 'Share by Category' = DIVIDE([Active Licences], CALCULATE([Active Licences], ALL(dim_category)))
+		formatString: 0.0%
+		displayFolder: Mix
+		lineageTag: 6de03178-842c-5e56-92e5-bdd56c2a8e1a
+
+	measure 'Rank by Suburb' = IF(ISINSCOPE(dim_suburb[suburb_label]), RANKX(ALLSELECTED(dim_suburb[suburb_label]), [Net Change YoY], , DESC, DENSE))
+		formatString: 0
+		displayFolder: Mix
+		lineageTag: fda24123-8039-5da6-85a4-2b1c69631b4e
+
+	measure 'Licensee Changes per 100 Licences' = DIVIDE(CALCULATE(COUNTROWS(fact_licence_event), fact_licence_event[event_type] = "changed_licensee", fact_licence_event[is_transient] = FALSE(), fact_licence_event[in_event_wave] = FALSE()), [Active Licences]) * 100
+		formatString: 0.0
+		displayFolder: Churn
+		lineageTag: a138c700-b831-53e0-912c-6a240f9b9058
+
+	column licence_num
+		dataType: string
+		lineageTag: c3a64cab-d987-5fc6-a1d8-474d918b5c07
+		summarizeBy: none
+		sourceColumn: licence_num
+
+	column snapshot_month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 601c54d9-9e02-5871-a4fa-3325123adfee
+		summarizeBy: none
+		sourceColumn: snapshot_month
+
+	column licence_key
+		dataType: int64
+		isHidden
+		lineageTag: da05bf44-6877-5662-984d-27aabb82ad2b
+		summarizeBy: none
+		sourceColumn: licence_key
+
+	column suburb_key
+		dataType: int64
+		isHidden
+		lineageTag: 84cfe962-e67f-57e5-8548-817346793c25
+		summarizeBy: none
+		sourceColumn: suburb_key
+
+	column category_key
+		dataType: int64
+		isHidden
+		lineageTag: c15550de-20b9-54df-b876-85698a2ce8de
+		summarizeBy: none
+		sourceColumn: category_key
+
+	column council_key
+		dataType: int64
+		isHidden
+		lineageTag: 9cfe8b63-f444-5ce2-928d-41612bdee311
+		summarizeBy: none
+		sourceColumn: council_key
+
+	column licensee_key
+		dataType: int64
+		isHidden
+		lineageTag: 6d650008-a0b6-543d-99af-2f1c579a085b
+		summarizeBy: none
+		sourceColumn: licensee_key
+
+	column trades_after_11pm
+		dataType: boolean
+		lineageTag: bf7bbe71-10d9-5048-831a-e4c439ce5b04
+		summarizeBy: none
+		sourceColumn: trades_after_11pm
+
+	column max_capacity
+		dataType: int64
+		lineageTag: f82e3968-7fac-5bdc-aa36-9bf1c395b638
+		summarizeBy: none
+		sourceColumn: max_capacity
+
+	column gaming
+		dataType: boolean
+		lineageTag: 8ba63245-bf3d-5aa7-ba89-064869a02cd3
+		summarizeBy: none
+		sourceColumn: gaming
+
+	partition fact_licence_snapshot = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_licence_snapshot.parquet"))
+				in
+				    Source

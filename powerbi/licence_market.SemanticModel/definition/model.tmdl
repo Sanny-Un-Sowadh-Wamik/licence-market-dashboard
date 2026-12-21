@@ -1,0 +1,15 @@
+model Model
+	culture: en-AU
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+ref table fact_licence_snapshot
+ref table fact_licence_event
+ref table dim_date
+ref table dim_suburb
+ref table dim_council
+ref table dim_category
+ref table dim_licensee
+ref table security_map
+ref role 'Region manager'
+ref expression DataFolder

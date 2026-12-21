@@ -1,0 +1,4 @@
+role 'Region manager'
+	modelPermission: read
+
+	tablePermission dim_council = dim_council[region] = LOOKUPVALUE(security_map[region], security_map[user_email], USERPRINCIPALNAME())

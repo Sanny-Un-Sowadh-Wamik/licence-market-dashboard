@@ -1,0 +1,52 @@
+{
+  "last": "2026-11",
+  "prev": "2025-11",
+  "active": 23408,
+  "active_prev": 23471,
+  "net_yoy": -63,
+  "net_yoy_pct": -0.0026841634357291978,
+  "new12": 1502,
+  "returned12": 239,
+  "left12": 1804,
+  "net_by_group": {
+    "Club": 66,
+    "Hospitality": 152,
+    "Late night": 5,
+    "Limited / permit": -231,
+    "Packaged liquor": 21,
+    "Producer / pre-retail": 10,
+    "Remote seller": -86
+  },
+  "best_group": "Hospitality",
+  "worst_group": "Limited / permit",
+  "july": {
+    "2023": {
+      "dropped": 952,
+      "back_by_nov": 11,
+      "share": 0.011554621848739496
+    },
+    "2024": {
+      "dropped": 1239,
+      "back_by_nov": 52,
+      "share": 0.041969330104923326
+    },
+    "2025": {
+      "dropped": 907,
+      "back_by_nov": 36,
+      "share": 0.03969128996692393
+    }
+  },
+  "late_flag_before": 5792,
+  "late_flag_after": 9933,
+  "recode_licences": 4129,
+  "late_cat_before": 759,
+  "late_cat_after": 757,
+  "surv12": 0.8265,
+  "surv36": 0.6507,
+  "surv24_worst_group": "Limited / permit",
+  "surv24_worst": 0.6548,
+  "r_late250": 0.47723078585315526,
+  "sensors_used": 92,
+  "busiest": "Flinders La-Swanston St (West)",
+  "busiest_night_avg": 501.4
+}

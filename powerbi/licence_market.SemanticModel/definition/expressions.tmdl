@@ -1,0 +1,2 @@
+expression DataFolder = "C:\\path\\to\\export\\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4d68e3c5-5336-5bab-9533-c553955ee469

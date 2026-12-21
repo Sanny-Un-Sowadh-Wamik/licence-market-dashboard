@@ -1,0 +1,53 @@
+table dim_suburb
+	lineageTag: 0d75f30d-b860-5e2a-869a-cb9abcbc1746
+
+	column suburb_key
+		dataType: int64
+		isHidden
+		lineageTag: 7013ce11-86e8-532c-99f2-394057d031b4
+		summarizeBy: none
+		sourceColumn: suburb_key
+
+	column suburb
+		dataType: string
+		lineageTag: 90f547bb-5f9e-5d59-8478-532cf1ca9cef
+		summarizeBy: none
+		sourceColumn: suburb
+
+	column postcode
+		dataType: string
+		lineageTag: 08b01d71-b9fa-5e49-a086-d872703e6b00
+		summarizeBy: none
+		sourceColumn: postcode
+
+	column suburb_label
+		dataType: string
+		lineageTag: 15fd2ce7-b638-5297-a4c8-f0cf7d71b29c
+		summarizeBy: none
+		sourceColumn: suburb_label
+
+	column council
+		dataType: string
+		lineageTag: cb5e96ef-f2ef-511a-99cc-40cb4780c92f
+		summarizeBy: none
+		sourceColumn: council
+
+	column region
+		dataType: string
+		lineageTag: a5f57159-79d9-57d4-bbf8-554afcdeb38f
+		summarizeBy: none
+		sourceColumn: region
+
+	column metro_regional
+		dataType: string
+		lineageTag: 3f02601e-40ae-55a7-91e7-47aa66196585
+		summarizeBy: none
+		sourceColumn: metro_regional
+
+	partition dim_suburb = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_suburb.parquet"))
+				in
+				    Source

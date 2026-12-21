@@ -1,0 +1,61 @@
+table dim_date
+	lineageTag: b7ef5eac-9b97-51f1-b80e-143a3d3619c9
+	dataCategory: Time
+
+	column snapshot_month
+		dataType: dateTime
+		isKey
+		formatString: mmm yyyy
+		lineageTag: e0d1b8b4-2bd2-5f0d-ae0c-4c5678d7e675
+		summarizeBy: none
+		sourceColumn: snapshot_month
+
+	column year
+		dataType: int64
+		lineageTag: ab66da05-dd6b-56fb-bf0e-e4f8fbd8fe3e
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		lineageTag: f589ed12-694d-5723-a7d4-0aab6af6d32b
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column month
+		dataType: int64
+		lineageTag: 0627635c-c00a-5573-a998-7f4e0059b3c8
+		summarizeBy: none
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		lineageTag: 9399597a-fc54-5daf-8469-983f30c02f96
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column financial_year
+		dataType: string
+		lineageTag: 66103ebc-8042-5619-86ca-a0a8d58c8db6
+		summarizeBy: none
+		sourceColumn: financial_year
+
+	column is_snapshot_available
+		dataType: boolean
+		lineageTag: 0137a14e-3917-5c9e-94ae-ab72ba6aef19
+		summarizeBy: none
+		sourceColumn: is_snapshot_available
+
+	column is_first_snapshot
+		dataType: boolean
+		lineageTag: 93c2858a-0182-56f5-ba00-5b7e256c0f45
+		summarizeBy: none
+		sourceColumn: is_first_snapshot
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_date.parquet"))
+				in
+				    Source

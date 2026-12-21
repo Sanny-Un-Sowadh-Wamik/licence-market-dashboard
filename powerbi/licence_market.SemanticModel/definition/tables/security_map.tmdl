@@ -1,0 +1,23 @@
+table security_map
+	lineageTag: 5759ce70-7861-573c-8725-b8783c8eb0bd
+
+	column user_email
+		dataType: string
+		lineageTag: 460987bf-5695-5646-98dc-29481f39de4d
+		summarizeBy: none
+		sourceColumn: user_email
+
+	column region
+		dataType: string
+		lineageTag: 73ab0253-5be8-51ac-8fcc-3ac33eaef3dc
+		summarizeBy: none
+		sourceColumn: region
+
+	partition security_map = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "security_map.csv"), [Delimiter=",", Encoding=65001]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+				in
+				    Promoted
