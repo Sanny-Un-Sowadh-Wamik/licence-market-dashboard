@@ -3,7 +3,7 @@ export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/p02-licence-dashboard
 export PYTHONPATH := src
 PY := uv run python
 
-.PHONY: setup fetch data dashboard export tmdl measures memo screenshots all serve test lint typecheck clean
+.PHONY: setup fetch data dashboard export tableau tmdl measures memo screenshots all serve test lint typecheck clean
 setup:
 	uv sync
 fetch:  ## ABS population + Melbourne footfall (one bulk export, 2 s between requests)
@@ -14,6 +14,8 @@ dashboard: data  ## single-file dist/index.html (works offline)
 	$(PY) -m licence_dash.build_dashboard
 export: ## star-schema Parquet for Power BI
 	$(PY) -m licence_dash.export_model
+tableau: data  ## flat CSVs for Tableau Public (see docs/TABLEAU_BUILD_SPEC.md)
+	$(PY) -m licence_dash.export_tableau
 measures:  ## docs/measures.md from the DAX registry
 	$(PY) -m licence_dash.measures
 tmdl: export measures  ## TMDL semantic model (not validated in Power BI Desktop)
