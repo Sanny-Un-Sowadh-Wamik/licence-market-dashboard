@@ -24,7 +24,7 @@ SEARCH_META = (
     '<meta name="claude:search" content="Interactive dashboard of the Victorian liquor licence register: '
     "active licences over time, where licences cluster on a map, how many open and leave each month, how long new "
     "licences last, and how night-time footfall in the Melbourne CBD relates to late-night licences. Five tabs with "
-    'category, area and trading-hours filters; a wine-red and white report style, like a Power BI report.">'
+    'category, area and trading-hours filters; a clean Apple-style look with light and dark appearance, like a Power BI report.">'
 )
 
 
