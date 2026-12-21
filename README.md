@@ -2,6 +2,8 @@
 
 ![Overview page](docs/screenshots/overview.png)
 
+<sub>Follows the system light/dark setting (dark: [overview](docs/screenshots/dark-overview.png), [geography](docs/screenshots/dark-geography.png)).</sub>
+
 A stakeholder-grade report for a liquor-retail area manager or a council licensing officer: where licences are growing or
 shrinking, where late-night and packaged-liquor licences cluster, how long new licences last, and how night-time footfall in the
 CBD relates to late-night licences. Built on the [P01 licence lakehouse](../p01-liquor-lakehouse) (SCD2 history, inferred

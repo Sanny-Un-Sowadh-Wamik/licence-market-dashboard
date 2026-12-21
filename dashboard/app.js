@@ -5,7 +5,8 @@ const nf = new Intl.NumberFormat('en-AU');
 const fmt = n => n==null || isNaN(n) ? '–' : nf.format(Math.round(n));
 const pct = (x, d=1) => (x>=0?'+':'')+(x*100).toFixed(d)+'%';
 const sgn = n => (n>0?'+':n<0?'−':'')+nf.format(Math.abs(Math.round(n)));
-const COLORS = ['--g0','--g1','--g2','--g3','--g4','--g5','--g6'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let COLORS = ['--g0','--g1','--g2','--g3','--g4','--g5','--g6'].map(cssv);
 const GC = i => COLORS[i % COLORS.length];
 const mi = Object.fromEntries(D.months.map((m,i)=>[m,i]));
 const LAST = mi[D.meta.last_month], PREV = mi[D.meta.year_ago_month], WIN0 = mi[D.meta.events_window_start];
@@ -35,10 +36,10 @@ const W=720;
 function scale(d0,d1,r0,r1){ return v => r0 + (v-d0)/((d1-d0)||1)*(r1-r0); }
 function niceTicks(lo,hi,n=5){ const span=hi-lo||1, step0=span/n, mag=Math.pow(10,Math.floor(Math.log10(step0))); const f=step0/mag;
   const step=(f<1.5?1:f<3?2:f<7?5:10)*mag; const a=Math.floor(lo/step)*step, t=[]; for(let v=a; v<=hi+step*0.5; v+=step) t.push(+v.toFixed(10)); return t; }
-function axisY(y,ticks,w,fmtf,m){ return ticks.map(t=>`<line class="grid-l" x1="${m.l}" x2="${w-m.r}" y1="${y(t)}" y2="${y(t)}"/><text x="${m.l-8}" y="${y(t)+4}" text-anchor="end" class="axis"><tspan fill="#57534e" font-size="11">${fmtf(t)}</tspan></text>`).join(''); }
+function axisY(y,ticks,w,fmtf,m){ return ticks.map(t=>`<line class="grid-l" x1="${m.l}" x2="${w-m.r}" y1="${y(t)}" y2="${y(t)}"/><text x="${m.l-8}" y="${y(t)+4}" text-anchor="end" class="axis"><tspan fill="var(--muted)" font-size="11">${fmtf(t)}</tspan></text>`).join(''); }
 function tipRects(n, x, h, m, tipf, w){ let s=''; const bw=(w-m.l-m.r)/Math.max(n-1,1);
   for(let i=0;i<n;i++){ const t=tipf(i); if(t==null) continue; s+=`<rect x="${x(i)-bw/2}" y="${m.t}" width="${bw}" height="${h-m.t-m.b}" fill="transparent" data-tip="${esc(t)}"/>`; } return s; }
-function xLabels(idxs, x, h, m, label){ return idxs.map(i=>`<text x="${x(i)}" y="${h-m.b+16}" text-anchor="middle" font-size="11" fill="#57534e">${label(i)}</text>`).join(''); }
+function xLabels(idxs, x, h, m, label){ return idxs.map(i=>`<text x="${x(i)}" y="${h-m.b+16}" text-anchor="middle" font-size="11" fill="var(--muted)">${label(i)}</text>`).join(''); }
 
 function lineChart({series, n, h=250, yfmt=fmt, notes=[], gaps=[], tip, yMin=null, labelEvery=12, xlabel}){
   const m={l:56,r:14,t:12,b:26}, w=W; const x=scale(0,n-1,m.l,w-m.r);
@@ -46,8 +47,8 @@ function lineChart({series, n, h=250, yfmt=fmt, notes=[], gaps=[], tip, yMin=nul
   if(yMin==null){ const pad=(hi-lo)*0.12||1; lo=Math.max(0,lo-pad); hi+=pad; }
   const ticks=niceTicks(lo,hi,5); const y=scale(ticks[0],ticks[ticks.length-1],h-m.b,m.t);
   let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="line chart">`+axisY(y,ticks,w,yfmt,m);
-  for(const g of gaps){ s+=`<rect x="${x(g)-4}" y="${m.t}" width="8" height="${h-m.t-m.b}" fill="#e7e2dd" opacity=".7"><title>No source file for ${monthName(D.months[g])}</title></rect>`; }
-  for(const a of notes){ const xx=x(a.i), right=xx>w*0.7; s+=`<line x1="${xx}" x2="${xx}" y1="${m.t}" y2="${h-m.b}" stroke="${a.color||'#b45309'}" stroke-dasharray="3 3"/>`+(a.label?`<text x="${right?xx-4:xx+4}" text-anchor="${right?'end':'start'}" y="${m.t+11+(a.row||0)*13}" font-size="10.5" fill="${a.color||'#b45309'}">${esc(a.label)}</text>`:''); }
+  for(const g of gaps){ s+=`<rect x="${x(g)-4}" y="${m.t}" width="8" height="${h-m.t-m.b}" fill="var(--line)" opacity=".7"><title>No source file for ${monthName(D.months[g])}</title></rect>`; }
+  for(const a of notes){ const xx=x(a.i), right=xx>w*0.7; s+=`<line x1="${xx}" x2="${xx}" y1="${m.t}" y2="${h-m.b}" stroke="${a.color||'var(--warn)'}" stroke-dasharray="3 3"/>`+(a.label?`<text x="${right?xx-4:xx+4}" text-anchor="${right?'end':'start'}" y="${m.t+11+(a.row||0)*13}" font-size="10.5" fill="${a.color||'var(--warn)'}">${esc(a.label)}</text>`:''); }
   for(const se of series){ let d='',prev=null,dash='';
     for(let i=0;i<n;i++){ const v=se.v[i]; if(v==null) continue; d+=(prev==null?'M':'L')+x(i).toFixed(1)+' '+y(v).toFixed(1); prev=i; }
     s+=`<path d="${d}" fill="none" stroke="${se.color}" stroke-width="2.2" stroke-linejoin="round" ${se.dash?'stroke-dasharray="5 4"':''}/>`;
@@ -81,11 +82,11 @@ function pageOverview(c){
   const k=[
     kpi('Active licences', fmt(now), `${sgn(yoy)} (${pct(yoyp)}) vs ${monthName(D.meta.year_ago_month)}`, dcls(yoy), `Register at ${monthName(D.meta.last_month)}`, spark(st.act, 'var(--wine)')),
     kpi('New licences, last 12 months', fmt(c.opened), `${fmt(c.closedR+c.closedG)} left the register · ${fmt(c.reopened)} returned`, dcls(c.opened-c.closedR-c.closedG), `Net ${sgn(net12)} incl. returns. Excludes the Jan-2022 cohort and re-issue waves`, spark(ev.o.map((v,i)=>D.observed.includes(D.months[i])?v:null), 'var(--g2)')),
-    kpi('Late-night trading licences', fmt(lateNow), `${sgn(lateNow-latePrev)} vs a year ago`, 'flat', `<span style="color:#b45309">Break in ${monthName(D.meta.recode_month)}: the publisher moved ≈${fmt(D.meta.recode_hours_changes)} licences to "trading to 1am" (${fmt(D.meta.late_before_recode)} → ${fmt(D.meta.late_after_recode)}). Do not read the change as new openings.</span>`, spark(st.late,'var(--g1)')),
+    kpi('Late-night trading licences', fmt(lateNow), `${sgn(lateNow-latePrev)} vs a year ago`, 'flat', `<span style="color:var(--warn)">Break in ${monthName(D.meta.recode_month)}: the publisher moved ≈${fmt(D.meta.recode_hours_changes)} licences to "trading to 1am" (${fmt(D.meta.late_before_recode)} → ${fmt(D.meta.late_after_recode)}). Do not read the change as new openings.</span>`, spark(st.late,'var(--g1)')),
     kpi('Total patron capacity', fmt(st.cap[LAST]/1000)+'k', `${fmt(st.capn[LAST])} of ${fmt(now)} licences report a capacity`, 'flat', 'Sum of maximum capacity; blank capacity counts as unknown, not zero', spark(st.cap,'var(--g0)')),
   ].join('');
   const notes=[{i:mi['2022-11'],label:'Nov-22 licence re-issue',row:0},{i:mi[D.meta.recode_month],label:'Apr-26 hours recode',row:0}];
-  ['2023','2024','2025','2026'].forEach((y,k)=>notes.push({i:mi[y+'-07'],label:k===0?'July lapses':'',color:'#9ca3af',row:1}));
+  ['2023','2024','2025','2026'].forEach((y,k)=>notes.push({i:mi[y+'-07'],label:k===0?'July lapses':'',color:'var(--faint)',row:1}));
   const gaps=D.months.map((m,i)=>D.observed.includes(m)?null:i).filter(i=>i!=null);
   const trend=lineChart({series:[{v:st.act,color:'var(--wine)'}], n:D.months.length, gaps, notes, tip:i=>st.act[i]==null?null:`${monthName(D.months[i])}: ${fmt(st.act[i])} active licences`, yfmt:v=>(v/1000).toFixed(1)+'k'});
   const peak=st.act.reduce((a,v,i)=>v!=null&&v>a.v?{v,i}:a,{v:0,i:0}), low=st.act.reduce((a,v,i)=>v!=null&&v<a.v?{v,i}:a,{v:1e9,i:0});
@@ -134,10 +135,10 @@ function drawMap(){
   const ext = mapView==='state' ? {la0:-39.2,la1:-33.9,lo0:140.9,lo1:150.1} : {la0:-38.3,la1:-37.45,lo0:144.4,lo1:145.55};
   const kx=Math.cos(-37.8*Math.PI/180); const spanX=(ext.lo1-ext.lo0)*kx, spanY=ext.la1-ext.la0; const sc=Math.min(Wd/spanX,Ht/spanY);
   const ox=(Wd-spanX*sc)/2, oy=(Ht-spanY*sc)/2; const px=lo=>ox+(lo-ext.lo0)*kx*sc, py=la=>oy+(ext.la1-la)*sc;
-  ctx.clearRect(0,0,Wd,Ht); ctx.fillStyle='#f7f4f1'; ctx.fillRect(0,0,Wd,Ht);
-  ctx.strokeStyle='#e7e2dd'; ctx.lineWidth=1; ctx.font='20px sans-serif'; ctx.fillStyle='#a8a29e';
+  ctx.clearRect(0,0,Wd,Ht); ctx.fillStyle=cssv('--map'); ctx.fillRect(0,0,Wd,Ht);
+  ctx.strokeStyle=cssv('--line'); ctx.lineWidth=1; ctx.font='20px -apple-system, system-ui, sans-serif'; ctx.fillStyle=cssv('--faint');
   const stepLa=mapView==='state'?1:0.25, stepLo=mapView==='state'?1:0.25;
-  for(let la=Math.ceil(ext.la0/stepLa)*stepLa; la<=ext.la1; la+=stepLa){ ctx.beginPath(); ctx.moveTo(ox,py(la)); ctx.lineTo(ox+spanX*sc,py(la)); ctx.stroke(); ctx.fillText(la.toFixed(2)+'°',ox+6,py(la)-4); }
+  for(let la=Math.ceil(ext.la0/stepLa)*stepLa; la<=ext.la1; la+=stepLa){ ctx.beginPath(); ctx.moveTo(ox,py(la)); ctx.lineTo(ox+spanX*sc,py(la)); ctx.stroke(); if(py(la)>oy+24) ctx.fillText(la.toFixed(2)+'°',ox+6,py(la)-4); }
   for(let lo=Math.ceil(ext.lo0/stepLo)*stepLo; lo<=ext.lo1; lo+=stepLo){ ctx.beginPath(); ctx.moveTo(px(lo),oy); ctx.lineTo(px(lo),oy+spanY*sc); ctx.stroke(); }
   let n=0; const r=mapView==='state'?2.6:3.4; ctx.globalAlpha=.62;
   const RS=D.groups.indexOf('Remote seller'); const order=[...D.points].sort((a,b)=>(b[2]===RS)-(a[2]===RS));
@@ -145,9 +146,9 @@ function drawMap(){
     if(!S.groups.has(p[2])) continue; if(S.late!=='all' && +S.late!==p[3]) continue; if(S.gaming!=='all' && String(p[5])!==S.gaming) continue;
     if(p[0]<ext.la0||p[0]>ext.la1||p[1]<ext.lo0||p[1]>ext.lo1) continue;
     ctx.fillStyle=GC(p[2]); ctx.beginPath(); ctx.arc(px(p[1]),py(p[0]),r,0,6.283); ctx.fill(); n++; }
-  ctx.globalAlpha=1; ctx.fillStyle='#1c1917'; ctx.font='600 22px sans-serif';
+  ctx.globalAlpha=1; ctx.fillStyle=cssv('--ink'); ctx.font='600 22px -apple-system, system-ui, sans-serif';
   const places=mapView==='state'?[['Melbourne',-37.81,144.96],['Geelong',-38.15,144.36],['Ballarat',-37.56,143.85],['Bendigo',-36.76,144.28],['Shepparton',-36.38,145.4],['Warrnambool',-38.38,142.48],['Mildura',-34.19,142.16],['Traralgon',-38.2,146.54],['Wodonga',-36.12,146.89]]:[['CBD',-37.814,144.963],['St Kilda',-37.867,144.98],['Footscray',-37.8,144.9],['Brunswick',-37.767,144.96],['Richmond',-37.82,145.0],['Dandenong',-37.987,145.215],['Frankston',-38.14,145.12]];
-  for(const [nm,la,lo] of places){ ctx.fillStyle='rgba(28,25,23,.8)'; ctx.fillText(nm,px(lo)+8,py(la)-8); }
+  for(const [nm,la,lo] of places){ ctx.fillStyle=cssv('--ink'); ctx.fillText(nm,px(lo)+8,py(la)-8); }
   const ins=$('#mapins'); if(ins) ins.textContent=`${fmt(n)} licences shown in this view. The densest clusters are the Melbourne CBD and inner suburbs, then the regional city centres; large parts of the state have very few licences.`;
 }
 
@@ -159,24 +160,24 @@ function pageChurn(c){
   const maxV=clip; const clipped=[];
   const ticks=niceTicks(-maxV,maxV,6); const y=scale(ticks[0],ticks[ticks.length-1],h-m.b,m.t), x=scale(0,n-1,m.l,w-m.r); const bw=Math.max(2,(w-m.l-m.r)/n*0.72);
   let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Openings and closures by month">`+axisY(y,ticks,w,v=>fmt(Math.abs(v)),m);
-  s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="#a8a29e"/>`;
+  s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--faint)"/>`;
   for(const i of obs){ if(i===0) continue; const t=`${monthName(D.months[i])}: ${fmt(ev.o[i])} new, ${fmt(ev.re[i])} returned, ${fmt(ev.cr[i])} left and later returned, ${fmt(ev.cg[i])} left (not returned yet)`;
     const bx=x(i)-bw/2; let y0=y(0); let up0=0, dn0=0; if(up[i]>maxV||dn[i]>maxV) clipped.push(i);
     const seg=(val,col,up_)=>{ val=Math.min(val,maxV-(up_?up0:dn0)); if(val<=0) return ''; const hh=Math.abs(y(val)-y(0)); const yy=up_?y0-hh:y0; const r=`<rect x="${bx}" y="${yy}" width="${bw}" height="${hh}" fill="${col}" data-tip="${esc(t)}"/>`; y0=up_?y0-hh:y0+hh; if(up_) up0+=val; else dn0+=val; return r; };
-    s+=seg(ev.o[i],'var(--g2)',true)+seg(ev.re[i],'#7fc8a9',true);
-    y0=y(0); s+=seg(ev.cg[i],'var(--bad)',false)+seg(ev.cr[i],'#e8a0a5',false); }
+    s+=seg(ev.o[i],'var(--g2)',true)+seg(ev.re[i],'var(--good-l)',true);
+    y0=y(0); s+=seg(ev.cg[i],'var(--bad)',false)+seg(ev.cr[i],'var(--bad-l)',false); }
   const lab=[]; for(let i=0;i<n;i+=12) lab.push(i);
-  for(const g of D.meta.gaps){ const gi=mi[g]; s+=`<rect x="${x(gi)-bw/2}" y="${m.t}" width="${bw}" height="${h-m.t-m.b}" fill="#e7e2dd" opacity=".6"><title>No source file</title></rect>`; }
-  clipped.forEach((i,k)=>{ const top=up[i]>maxV; s+=`<text x="${x(i)+(k%2?10:-10)}" y="${(top?m.t+10:h-m.b-4)+(k%2?12*(top?1:-1):0)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#44403c">▲ ${fmt(Math.max(up[i],dn[i]))}</text>`; });
+  for(const g of D.meta.gaps){ const gi=mi[g]; s+=`<rect x="${x(gi)-bw/2}" y="${m.t}" width="${bw}" height="${h-m.t-m.b}" fill="var(--line)" opacity=".6"><title>No source file</title></rect>`; }
+  clipped.forEach((i,k)=>{ const top=up[i]>maxV; s+=`<text x="${x(i)+(k%2?10:-10)}" y="${(top?m.t+10:h-m.b-4)+(k%2?12*(top?1:-1):0)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">▲ ${fmt(Math.max(up[i],dn[i]))}</text>`; });
   s+=xLabels(lab,x,h,m,i=>D.months[i].slice(0,4))+'</svg>';
   const cl12=c.closedR+c.closedG, share=cl12?c.closedR/cl12:0;
   const ins=`Axis is capped at ${fmt(maxV)} a month; taller bars (▲, labelled with their value) are publisher waves: the July lapses and the Nov-2022 re-issue. In the last 12 months ${fmt(c.opened)} genuinely new licences appeared and ${fmt(cl12)} left the register (${fmt(c.reopened)} returned after an absence). The first month and the Nov-2022 re-issue wave are excluded. Closures from recent months may still return, so "left the register" overstates real closures.`;
   const surv=D.survival; const names=['All new licences',...D.groups.filter((g,i)=>S.groups.has(i)&&surv[g])];
   const ws=440, sx=scale(0,48,m.l-8,ws-m.r), sy=scale(0.4,1,h-m.b,m.t); const st2=niceTicks(0.4,1,6);
   let sv=`<svg viewBox="0 0 ${ws} ${h}" width="100%" role="img" aria-label="Survival curves">`+axisY(sy,st2,ws,v=>(v*100).toFixed(0)+'%',{...m,l:m.l-8});
-  names.forEach(nm=>{ const cu=surv[nm].curve.filter(p=>p[2]>=20); const col=nm==='All new licences'?'#1c1917':GC(D.groups.indexOf(nm));
+  names.forEach(nm=>{ const cu=surv[nm].curve.filter(p=>p[2]>=20); const col=nm==='All new licences'?'var(--ink)':GC(D.groups.indexOf(nm));
     sv+=`<path d="${cu.map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(Math.max(.4,p[1])).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="${nm==='All new licences'?3:1.8}" ${nm==='All new licences'?'':'opacity=".9"'}/>`; });
-  for(const t of [0,12,24,36,48]) sv+=`<text x="${sx(t)}" y="${h-m.b+16}" text-anchor="middle" font-size="11" fill="#57534e">${t}m</text>`;
+  for(const t of [0,12,24,36,48]) sv+=`<text x="${sx(t)}" y="${h-m.b+16}" text-anchor="middle" font-size="11" fill="var(--muted)">${t}m</text>`;
   sv+=names.flatMap(nm=>surv[nm].curve.filter(p=>[12,24,36].includes(p[0])&&p[2]>=20).map(p=>`<circle cx="${sx(p[0])}" cy="${sy(Math.max(.4,p[1]))}" r="7" fill="transparent" data-tip="${esc(nm)} after ${p[0]} months: ${(p[1]*100).toFixed(1)}% still on the register (${fmt(p[2])} at risk)"/>`)).join('')+'</svg>';
   const a12=surv['All new licences'].curve[12][1], a36=surv['All new licences'].curve[36][1];
   const worst=names.filter(x=>x!=='All new licences').map(nm=>({nm,s:surv[nm].curve[24][1]})).sort((a,b)=>a.s-b.s)[0];
@@ -192,8 +193,8 @@ function pageChurn(c){
   const rowsT=D.groups.map((g,i)=>{ let o=0,re=0,cr=0,cg=0; for(const r of D.events){ if(r[0]>=WIN0&&r[0]<=LAST&&r[2]===i&&ok(r[2],r[3],r[4])){o+=r[5];re+=r[6];cr+=r[7];cg+=r[8];} } return {g,i,o,re,cl:cr+cg,cr}; }).filter(r=>S.groups.has(r.i));
   const tbl=`<table class="dt"><thead><tr><th>Category group</th><th class="n">New</th><th class="n">Returned</th><th class="n">Left</th><th class="n">Net</th></tr></thead><tbody>${rowsT.map(r=>`<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${GC(r.i)};margin-right:6px"></i>${esc(r.g)}</td><td class="n">${fmt(r.o)}</td><td class="n">${fmt(r.re)}</td><td class="n">${fmt(r.cl)}</td><td class="n">${sgn(r.o+r.re-r.cl)}</td></tr>`).join('')}</tbody></table>`;
   return `<div class="grid">
-  ${card('c8','Are licences opening faster than they leave?','Monthly new and returning licences (up) against licences that left the register (down)',s+legend([{name:'New',color:'var(--g2)'},{name:'Returned',color:'#7fc8a9'},{name:'Left, not returned yet',color:'var(--bad)'},{name:'Left, later returned',color:'#e8a0a5'}]),ins,dataTable(['Month','New','Returned','Left (gone)','Left (returned)'],obs.filter(i=>i>0).map(i=>[monthName(D.months[i]),fmt(ev.o[i]),fmt(ev.re[i]),fmt(ev.cg[i]),fmt(ev.cr[i])])))}
-  ${card('c4','How long do new licences last?','Share of new licences still on the register, by months since first seen',sv+legend(names.map(nm=>({name:nm,color:nm==='All new licences'?'#1c1917':GC(D.groups.indexOf(nm))}))),sins)}
+  ${card('c8','Are licences opening faster than they leave?','Monthly new and returning licences (up) against licences that left the register (down)',s+legend([{name:'New',color:'var(--g2)'},{name:'Returned',color:'var(--good-l)'},{name:'Left, not returned yet',color:'var(--bad)'},{name:'Left, later returned',color:'var(--bad-l)'}]),ins,dataTable(['Month','New','Returned','Left (gone)','Left (returned)'],obs.filter(i=>i>0).map(i=>[monthName(D.months[i]),fmt(ev.o[i]),fmt(ev.re[i]),fmt(ev.cg[i]),fmt(ev.cr[i])])))}
+  ${card('c4','How long do new licences last?','Share of new licences still on the register, by months since first seen',sv+legend(names.map(nm=>({name:nm,color:nm==='All new licences'?'var(--ink)':GC(D.groups.indexOf(nm))}))),sins)}
   ${card('c6','Which categories change hands most?','Licensee changes per 100 licences, last 12 months',tb,tins)}
   ${card('c6','Churn by category, last 12 months','New, returned and departed licences',tbl,'Counts follow the filters above. "Left" includes licences that may still return.')}
   </div>`;
@@ -205,16 +206,16 @@ function pageFoot(){
   const h=300,m={l:56,r:16,t:14,b:36},w=W; const xm=Math.max(...xs,1), ym=Math.max(...ys,1);
   const xt=niceTicks(0,xm,6), yt=niceTicks(0,ym,5); const x=scale(0,xt[xt.length-1],m.l,w-m.r), y=scale(0,yt[yt.length-1],h-m.b,m.t);
   let sc=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Scatter of night-time footfall against nearby licences">`+axisY(y,yt,w,fmt,m);
-  sc+=xt.map(t=>`<text x="${x(t)}" y="${h-m.b+16}" text-anchor="middle" font-size="11" fill="#57534e">${fmt(t)}</text>`).join('')+`<text x="${(m.l+w-m.r)/2}" y="${h-4}" text-anchor="middle" font-size="11.5" fill="#57534e">${esc(lab)}</text><text transform="translate(14 ${h/2}) rotate(-90)" text-anchor="middle" font-size="11.5" fill="#57534e">avg pedestrians per hour, 22:00–04:00</text>`;
-  if(use.length>3){ const mx=xs.reduce((a,b)=>a+b)/xs.length, my=ys.reduce((a,b)=>a+b)/ys.length; let sxy=0,sxx=0; xs.forEach((v,i)=>{sxy+=(v-mx)*(ys[i]-my);sxx+=(v-mx)**2;}); const b=sxy/sxx, a0=my-b*mx; sc+=`<line x1="${x(0)}" y1="${y(a0)}" x2="${x(xt[xt.length-1])}" y2="${y(a0+b*xt[xt.length-1])}" stroke="#a8a29e" stroke-dasharray="5 4"/>`; }
-  sc+=use.map(s=>`<circle cx="${x(s[key])}" cy="${y(s.night_avg)}" r="5.5" fill="var(--g0)" fill-opacity=".62" stroke="#fff" data-tip="${esc(s.name)}: ${fmt(s.night_avg)} pedestrians/hour at night; ${s.lic250} licences (${s.late250} late-night) within 250 m"/>`).join('')+'</svg>';
+  sc+=xt.map(t=>`<text x="${x(t)}" y="${h-m.b+16}" text-anchor="middle" font-size="11" fill="var(--muted)">${fmt(t)}</text>`).join('')+`<text x="${(m.l+w-m.r)/2}" y="${h-4}" text-anchor="middle" font-size="11.5" fill="var(--muted)">${esc(lab)}</text><text transform="translate(14 ${h/2}) rotate(-90)" text-anchor="middle" font-size="11.5" fill="var(--muted)">avg pedestrians per hour, 22:00–04:00</text>`;
+  if(use.length>3){ const mx=xs.reduce((a,b)=>a+b)/xs.length, my=ys.reduce((a,b)=>a+b)/ys.length; let sxy=0,sxx=0; xs.forEach((v,i)=>{sxy+=(v-mx)*(ys[i]-my);sxx+=(v-mx)**2;}); const b=sxy/sxx, a0=my-b*mx; sc+=`<line x1="${x(0)}" y1="${y(a0)}" x2="${x(xt[xt.length-1])}" y2="${y(a0+b*xt[xt.length-1])}" stroke="var(--faint)" stroke-dasharray="5 4"/>`; }
+  sc+=use.map(s=>`<circle cx="${x(s[key])}" cy="${y(s.night_avg)}" r="5.5" fill="var(--g0)" fill-opacity=".62" stroke="var(--card)" data-tip="${esc(s.name)}: ${fmt(s.night_avg)} pedestrians/hour at night; ${s.lic250} licences (${s.late250} late-night) within 250 m"/>`).join('')+'</svg>';
   const ins=`${use.length} sensors with at least 80% data coverage. Correlation r = ${r==null?'–':r.toFixed(2)}: ${r!=null&&r>0.5?'sensors with more late-night venues around them record busier nights':'a weak or moderate relationship'}. This is association only: venues cluster where people already walk, so licences do not necessarily draw the crowd.`;
   const top=[...use].sort((a,b)=>b.night_avg-a.night_avg).slice(0,12); const tmx=Math.max(1,...top.map(s=>s.night_avg));
   const tb=top.map(s=>`<div class="bar-row" style="grid-template-columns:190px 1fr 96px"><div class="nm" title="${esc(s.name)}">${esc(s.name)}</div><div class="trk"><div class="fill" style="width:${s.night_avg/tmx*100}%;background:var(--g0)" data-tip="${esc(s.name)}: ${fmt(s.night_avg)}/hour at night, ${fmt(s.day_avg)}/hour by day"></div></div><div class="v">${fmt(s.night_avg)} · ${s.late250} LN</div></div>`).join('');
   const mo=F.monthly, WW=1380; const xi=scale(0,mo.length-1,56,WW-14); const vals=mo.flatMap(o=>[o.night,o.day]); const ticks=niceTicks(0,Math.max(...vals),5); const yy=scale(0,ticks[ticks.length-1],240-26,12);
   let ln=`<svg viewBox="0 0 ${WW} 240" width="100%" role="img" aria-label="Monthly average pedestrians per hour">`+axisY(yy,ticks,WW,fmt,{l:56,r:14,t:12,b:26});
   for(const [k,col] of [['day','var(--g4)'],['night','var(--g5)']]) ln+=`<path d="${mo.map((o,i)=>(i?'L':'M')+xi(i).toFixed(1)+' '+yy(o[k]).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="2.2"/>`;
-  ln+=mo.map((o,i)=>i%3===0?`<text x="${xi(i)}" y="${240-8}" text-anchor="middle" font-size="11" fill="#57534e">${o.m}</text>`:'').join('')+mo.map((o,i)=>`<rect x="${xi(i)-8}" y="12" width="16" height="200" fill="transparent" data-tip="${o.m}: ${fmt(o.night)}/hour at night, ${fmt(o.day)}/hour by day (${o.sensors} sensors reporting)"/>`).join('')+'</svg>';
+  ln+=mo.map((o,i)=>i%3===0?`<text x="${xi(i)}" y="${240-8}" text-anchor="middle" font-size="11" fill="var(--muted)">${o.m}</text>`:'').join('')+mo.map((o,i)=>`<rect x="${xi(i)-8}" y="12" width="16" height="200" fill="transparent" data-tip="${o.m}: ${fmt(o.night)}/hour at night, ${fmt(o.day)}/hour by day (${o.sensors} sensors reporting)"/>`).join('')+'</svg>';
   const peakN=mo.reduce((a,o)=>o.night>a.night?o:a,mo[0]);
   return `<div class="grid">
   ${card('c12','What this page can and cannot tell you',`Footfall comes from the City of Melbourne Pedestrian Counting System, ${F.sensors.length} sensors in the CBD and inner city.`,`<p class="note" style="font-size:13px;color:#3c3836;margin:0">The portal's hourly dataset holds only ${F.portal_range[0]} to ${F.portal_range[1]}, so this page uses the ${F.window.days} days ${F.window.start} to ${F.window.end}. ${use.length} of ${F.sensors.length} sensors have at least 80% of their hours in that window; the rest are excluded (outages and sensors added or moved). Licences are counted from the current register. Sensors cover only the City of Melbourne, so nothing here applies to suburban or regional areas. Category filters above do not apply to this page.</p>`)}
@@ -284,5 +285,6 @@ window.addEventListener('hashchange',()=>{fromHash();render();});
 $('#asof').textContent='Register as at '+monthName(D.meta.last_month);
 $('#nav').innerHTML=Object.entries(PAGES).map(([k,[t]])=>`<button role="tab" data-page="${k}" aria-selected="false">${t}</button>`).join('');
 fromHash(); render();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{COLORS=['--g0','--g1','--g2','--g3','--g4','--g5','--g6'].map(cssv);render();});
 window.__LICENCE_DASH__={state:S, compute, kpis:()=>{const c=compute(); return {active:c.now, prev:c.prev, opened:c.opened, closed:c.closedR+c.closedG, reopened:c.reopened, late:c.st.late[LAST], capacity:c.st.cap[LAST]};}};
 })();

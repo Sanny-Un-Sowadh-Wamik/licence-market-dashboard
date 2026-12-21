@@ -38,13 +38,25 @@ def contrast(a: str, b: str) -> float:
     return (la + 0.05) / (lb + 0.05)
 
 
-def test_palette_meets_wcag_contrast_on_card_background():
-    css = Path("dashboard/style.css").read_text()
-    colours = {
+def _palette(block: str) -> dict[str, str]:
+    return {
         m.group(1): m.group(2)
-        for m in re.finditer(r"--(g\d|wine|ink|muted|good|bad|warn):(#[0-9a-f]{6})", css)
+        for m in re.finditer(r"--(g\d|wine|ink|muted|good|bad|warn|card):(#[0-9a-f]{6})", block)
     }
-    for k in [f"g{i}" for i in range(7)] + ["good", "bad"]:
-        assert contrast(colours[k], "#ffffff") >= 3.0, k  # non-text graphics: 3:1
-    for k in ("ink", "muted", "wine", "warn"):
-        assert contrast(colours[k], "#ffffff") >= 4.5, k  # text: 4.5:1
+
+
+def test_palette_meets_wcag_contrast_in_light_and_dark():
+    css = Path("dashboard/style.css").read_text()
+    light, dark = css.split("@media (prefers-color-scheme:dark)")
+    for name, block in (("light", light), ("dark", dark.split("*{box-sizing")[0])):
+        colours = _palette(block)
+        card = colours.get("card", "#ffffff")
+        for k in [f"g{i}" for i in range(7)] + ["good", "bad"]:
+            assert contrast(colours[k], card) >= 3.0, (name, k)  # non-text graphics: 3:1
+        for k in ("ink", "muted", "wine", "warn"):
+            assert contrast(colours[k], card) >= 4.5, (name, k)  # text: 4.5:1
+
+
+def test_no_hardcoded_colours_left_in_chart_code():
+    js = Path("dashboard/app.js").read_text()
+    assert not re.findall(r"[\"'(= ]#[0-9a-fA-F]{3,6}\b|rgba?\(", js)
