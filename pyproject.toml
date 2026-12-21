@@ -28,6 +28,7 @@ select = ["E", "F", "I", "UP", "B"]
 "src/licence_dash/export_model.py" = ["E501"]
 "src/licence_dash/fetch.py" = ["E501"]
 "src/licence_dash/memo_pdf.py" = ["E501"]  # embedded CSS
+"src/licence_dash/build_dashboard.py" = ["E501"]  # HTML snippets
 "tests/*" = ["E501", "E731"]
 
 [tool.pytest.ini_options]

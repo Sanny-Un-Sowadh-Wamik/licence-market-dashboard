@@ -167,7 +167,7 @@ function pageChurn(c){
     y0=y(0); s+=seg(ev.cg[i],'var(--bad)',false)+seg(ev.cr[i],'#e8a0a5',false); }
   const lab=[]; for(let i=0;i<n;i+=12) lab.push(i);
   for(const g of D.meta.gaps){ const gi=mi[g]; s+=`<rect x="${x(gi)-bw/2}" y="${m.t}" width="${bw}" height="${h-m.t-m.b}" fill="#e7e2dd" opacity=".6"><title>No source file</title></rect>`; }
-  for(const i of clipped){ const top=up[i]>maxV; s+=`<text x="${x(i)}" y="${top?m.t+10:h-m.b-4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#44403c">▲ ${fmt(Math.max(up[i],dn[i]))}</text>`; }
+  clipped.forEach((i,k)=>{ const top=up[i]>maxV; s+=`<text x="${x(i)+(k%2?10:-10)}" y="${(top?m.t+10:h-m.b-4)+(k%2?12*(top?1:-1):0)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#44403c">▲ ${fmt(Math.max(up[i],dn[i]))}</text>`; });
   s+=xLabels(lab,x,h,m,i=>D.months[i].slice(0,4))+'</svg>';
   const cl12=c.closedR+c.closedG, share=cl12?c.closedR/cl12:0;
   const ins=`Axis is capped at ${fmt(maxV)} a month; taller bars (▲, labelled with their value) are publisher waves: the July lapses and the Nov-2022 re-issue. In the last 12 months ${fmt(c.opened)} genuinely new licences appeared and ${fmt(cl12)} left the register (${fmt(c.reopened)} returned after an absence). The first month and the Nov-2022 re-issue wave are excluded. Closures from recent months may still return, so "left the register" overstates real closures.`;
