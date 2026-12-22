@@ -11,13 +11,13 @@ implements part of this spec (see "Built so far" below). Everything Tableau show
 
 | Dashboard | What is in it | Not built yet |
 |---|---|---|
-| Overview | Active-licences-now tile (23,408), active licences by month, licences by category group (latest month) | Other KPI tiles (new in 12m, late night, capacity), 12-month net change by group, dashboard filters |
-| Geography | Map of current licences coloured by category group (OpenStreetMap basemap, needs internet), category bars | Per-1,000-residents council ranking, suburb table |
-| Churn | Opened vs closed-not-returned per month, Kaplan-Meier survival by category group | Closed-and-returned split, dashboard filters |
-| CBD foot traffic | Scatter of night footfall vs late-night licences within 250 m (92 usable sensors, linear trend line), night vs day pedestrians per hour by month | Correlation figure shown on the page |
+| Overview | Intro text; four tiles (active now 23,408, late-night 11,558, new in 12 months 1,502, left the register in 12 months 1,804); active licences by month; licences by category group. Clicking a bar filters the tiles and the line | Capacity tile, Metro/Regional and late-night filters |
+| Geography | Intro text; map of current licences by category group (OpenStreetMap basemap, needs internet). Clicking a category bar filters the map | Per-1,000-residents council ranking, suburb table |
+| Churn | Intro text; opened vs closed-not-returned per month; Kaplan-Meier survival by category group (click a legend item to highlight a line) | Closed-and-returned split, dashboard filters |
+| CBD foot traffic | Intro text; scatter of night footfall vs late-night licences within 250 m (92 usable sensors, trend line, hover for sensor name); night vs day pedestrians per hour by month | Correlation figure shown as a number on the chart |
 | Method and quality | Sources, the three missing months, the April 2026 recode, the July clear-out, footfall caveats | none |
 
-Layout is functional rather than polished (fixed 1000 x 680; default fonts and colours; no cross-sheet filters).
+Layout is functional rather than polished (fixed 1000 x 680; default fonts and colours). Interactivity is click-to-filter and legend highlight; there are no quick-filter widgets.
 
 ## 1. Data
 
