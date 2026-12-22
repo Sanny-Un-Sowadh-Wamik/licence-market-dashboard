@@ -1,5 +1,7 @@
 # Victorian liquor licence market: dashboard and Power BI model
 
+**[Open the live dashboard](https://sanny-un-sowadh-wamik.github.io/licence-market-dashboard/)** (five pages, runs in the browser)
+
 ![Overview page](docs/screenshots/overview.png)
 
 <sub>Follows the system light/dark setting (dark: [overview](docs/screenshots/dark-overview.png), [geography](docs/screenshots/dark-geography.png)).</sub>
