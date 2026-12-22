@@ -1,7 +1,7 @@
 # Decisions
 
 ## ADR-001: Ship a web dashboard plus a Power BI model, not a `.pbix` (2026-12-22)
-Power BI Desktop is Windows-only and the owner works on macOS. A `.pbix` cannot be produced or verified here. Deliverables are
+Power BI Desktop is Windows-only and this project is built on macOS. A `.pbix` cannot be produced or verified here. Deliverables are
 (a) a complete interactive web dashboard (built, screenshotted and tested), and (b) a generated Power BI semantic model in TMDL with
 DAX measures and an RLS role, covered by structural tests but **not opened in Power BI Desktop**. The README says so.
 

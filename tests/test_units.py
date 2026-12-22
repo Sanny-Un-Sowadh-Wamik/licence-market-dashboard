@@ -59,4 +59,4 @@ def test_palette_meets_wcag_contrast_in_light_and_dark():
 
 def test_no_hardcoded_colours_left_in_chart_code():
     js = Path("dashboard/app.js").read_text()
-    assert not re.findall(r"[\"'(= ]#[0-9a-fA-F]{3,6}\b|rgba?\(", js)
+    assert not re.findall(r"[\"'(=: ]#[0-9a-fA-F]{3,6}\b|rgba?\(", js)

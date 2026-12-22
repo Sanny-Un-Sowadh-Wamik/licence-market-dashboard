@@ -6,7 +6,7 @@
 
 A stakeholder-grade report for a liquor-retail area manager or a council licensing officer: where licences are growing or
 shrinking, where late-night and packaged-liquor licences cluster, how long new licences last, and how night-time footfall in the
-CBD relates to late-night licences. Built on the [P01 licence lakehouse](../p01-liquor-lakehouse) (SCD2 history, inferred
+CBD relates to late-night licences. Built on the [P01 licence lakehouse](https://github.com/Sanny-Un-Sowadh-Wamik/liquor-licence-lakehouse) (SCD2 history, inferred
 events), ABS population and the City of Melbourne pedestrian counters.
 
 **Power BI note.** Power BI Desktop is Windows-only and this was built on a Mac, so there is no `.pbix`. Instead the repository
@@ -47,7 +47,7 @@ make all                         # dataset, dashboard, TMDL model, memo PDF, scr
 open dist/index.html             # or: make serve
 make test lint typecheck
 ```
-`P01_GOLD_DIR` points at the P01 gold Parquet (default `~/dev/portfolio/p01-liquor-lakehouse/data/gold`).
+`P01_GOLD_DIR` points at the P01 gold Parquet (built by the [lakehouse project](https://github.com/Sanny-Un-Sowadh-Wamik/liquor-licence-lakehouse)).
 
 ## What is in the box
 

@@ -2,12 +2,12 @@
 
 ## Scope
 Stakeholder-grade report on the Victorian licence market for a hypothetical liquor-retail area manager or council
-licensing officer. The owner is on macOS and Power BI Desktop is Windows-only, so no `.pbix` can be built or
+licensing officer. This project is built on macOS and Power BI Desktop is Windows-only, so no `.pbix` can be built or
 verified here. Deliverables are therefore:
 1. A Power BI-ready semantic model: star-schema exports, DAX measures (`measures.md`) and a TMDL model
    (authored from the same measure definitions; **not opened in Power BI Desktop**, stated as such).
 2. A fully working fallback: a self-contained interactive web dashboard (one HTML file, no network needed) with the
-   five pages from the brief, filters, annotations and accessible colours.
+   five pages, filters, annotations and accessible colours.
 3. `REPORT_SPEC.md` (pages, visuals, slicers, bookmarks, tooltips, row-level security example), a data dictionary,
    screenshots of every page, and a one-page insights memo with five numbers-backed findings.
 
