@@ -12,7 +12,8 @@ implements part of this spec (see "Built so far" below). Everything Tableau show
 | Dashboard | What is in it | Not built yet |
 |---|---|---|
 | Overview | Intro text; four tiles (active now 23,408, late-night 11,558, new in 12 months 1,502, left the register in 12 months 1,804); active licences by month; licences by category group. Clicking a bar filters the tiles and the line | Capacity tile, Metro/Regional and late-night filters |
-| Geography | Intro text; map of current licences by category group (OpenStreetMap basemap, needs internet). Clicking a category bar filters the map | Per-1,000-residents council ranking, suburb table |
+| Geography | Intro text; map of current licences by category group (OpenStreetMap basemap, needs internet). Clicking a category bar filters the map | none |
+| Councils and suburbs | Intro text; top 15 councils by active licences per 1,000 residents (ABS 2025 population, `councils.csv` related to the stock table); top 20 suburbs by active licences with year-ago, opened and closed counts | Click-to-filter between the two |
 | Churn | Intro text; opened vs closed-not-returned per month; Kaplan-Meier survival by category group (click a legend item to highlight a line) | Closed-and-returned split, dashboard filters |
 | CBD foot traffic | Intro text; scatter of night footfall vs late-night licences within 250 m (92 usable sensors, trend line, hover for sensor name); night vs day pedestrians per hour by month | Correlation figure shown as a number on the chart |
 | Method and quality | Sources, the three missing months, the April 2026 recode, the July clear-out, footfall caveats | none |

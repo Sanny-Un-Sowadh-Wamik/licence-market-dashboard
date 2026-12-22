@@ -16,7 +16,7 @@ model (TMDL: star schema, 22 DAX measures, relationships, a row-level-security r
 
 **Tableau Public.** Tableau Public is free and runs on macOS, so there is also `make tableau` (flat CSVs decoded from the same data
 file, checked against the gold Parquet) and a page-by-page build guide, [`docs/TABLEAU_BUILD_SPEC.md`](docs/TABLEAU_BUILD_SPEC.md).
-A first workbook, `tableau/licence-market.twbx` (five dashboards), is built and saved locally; it is not published to Tableau Public
+A first workbook, `tableau/licence-market.twbx` (six dashboards), is built and saved locally; it is not published to Tableau Public
 and is less complete than the web dashboard (what is missing is listed in the spec).
 
 ## The five pages
